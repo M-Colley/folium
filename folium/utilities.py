@@ -3,6 +3,7 @@ import collections
 import copy
 import json
 import math
+import numbers
 import os
 import tempfile
 import uuid
@@ -304,7 +305,7 @@ def iter_coords(obj: Any) -> Iterator[tuple[float, ...]]:
     else:
         coords = obj.get("coordinates", obj)
     for coord in coords:
-        if isinstance(coord, (float, int)):
+        if isinstance(coord, numbers.Real):
             yield tuple(coords)
             break
         else:
